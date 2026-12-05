@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0d0d0f">
-<title>내 플레이어</title>
+<meta name="theme-color" content="#1C1814">
+<title>마이마이</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23111'/%3E%3Cpath fill='%23F5B700' d='M12,3v10.55c-0.59,-0.34 -1.27,-0.55 -2,-0.55 -2.21,0 -4,1.79 -4,4s1.79,4 4,4 4,-1.79 4,-4V7h4V3h-6z'/%3E%3C/svg%3E">
 <style>
   :root {
-    --bg: #0d0d0f; --card: #17171b; --line: #26262c; --text: #f2f2f4; --sub: #9a9aa3;
-    --amber: #F5B700; --green: #55D15A; --pink: #FF5C9A; --blue: #5C7CFA;
+    --bg: #1C1814; --card: #29231D; --line: #3A3129; --text: #F3E6CC; --sub: #B3A184;
+    --amber: #E0B13A; --green: #3E8E87; --pink: #E8833A; --blue: #3E8E87;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -29,9 +29,9 @@
                 radial-gradient(30% 40% at 55% 70%, rgba(245,183,0,.16), transparent 70%);
     filter: blur(20px); }
   nav { position: relative; display: flex; align-items: center; gap: 10px; padding: 22px 0; }
-  .logo { width: 34px; height: 34px; border-radius: 9px; background: #111; display: grid; place-items: center;
+  .logo { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg,#FF5C9A,#F5B700); display: grid; place-items: center;
     box-shadow: 0 0 0 1px var(--line); }
-  .logo svg { width: 20px; height: 20px; }
+  .logo svg { width: 24px; height: 18px; }
   nav b { font-size: 17px; letter-spacing: -.3px; }
   nav .ver { margin-left: auto; font-size: 13px; color: var(--sub); border: 1px solid var(--line); padding: 4px 10px; border-radius: 99px; }
 
@@ -132,8 +132,8 @@
   <div class="glow"></div>
   <div class="wrap">
     <nav>
-      <div class="logo"><svg viewBox="0 0 24 24"><path fill="#F5B700" d="M12,3v10.55c-0.59,-0.34 -1.27,-0.55 -2,-0.55 -2.21,0 -4,1.79 -4,4s1.79,4 4,4 4,-1.79 4,-4V7h4V3h-6z"/></svg></div>
-      <b>내 플레이어</b>
+      <div class="logo"><svg viewBox="16 28 76 52"><path fill="#FFF4E0" d="M25,32h58a5,5 0 0 1 5,5v34a5,5 0 0 1 -5,5h-58a5,5 0 0 1 -5,-5v-34a5,5 0 0 1 5,-5z"/><path fill="#FF5C9A" d="M25,40h58v3h-58z"/><path fill="#1A1A1F" d="M41.5,46.5h25a5.5,5.5 0 0 1 0,11h-25a5.5,5.5 0 0 1 0,-11z"/><path fill="#FFF4E0" d="M40,52a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z M60,52a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z"/><path fill="#1A1A1F" d="M36,76l3,-8h30l3,8z"/></svg></div>
+      <b>마이마이</b>
       <span class="ver" id="ver">안드로이드</span>
     </nav>
     <div class="hero">
@@ -142,7 +142,7 @@
         <h1>듣고 싶은 노래,<br><span>그냥 바로 재생.</span></h1>
         <p class="lead">차트, 가수, 상황별 음악부터 비슷한 곡 이어 듣기까지.<br>친구들이 많이 들은 곡은 우리끼리 TOP100으로 모아 봐요.</p>
         <div class="cta">
-          <a class="btn main" id="dl" href="https://github.com/KR-KAIN/myplayer/releases/latest/download/MyPlayer.apk">
+          <a class="btn main" id="dl" href="https://github.com/KR-KAIN/myplayer/releases/latest/download/MyMy.apk">
             <svg viewBox="0 0 24 24"><path fill="#111" d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
             APK 받기
           </a>
@@ -189,7 +189,7 @@
     <h2 class="reveal">설치는 1분이면 끝</h2>
     <p class="sub reveal">플레이스토어 앱이 아니라서 파일로 설치해요.</p>
     <div class="steps">
-      <div class="step reveal"><h3>APK 받기</h3><p>위의 노란 버튼을 눌러 MyPlayer.apk를 받아요.</p></div>
+      <div class="step reveal"><h3>APK 받기</h3><p>위의 노란 버튼을 눌러 MyMy.apk를 받아요.</p></div>
       <div class="step reveal"><h3>파일 열어서 설치</h3><p>받은 파일을 누르고 설치해요. '출처를 알 수 없는 앱'을 물어보면 허용해 주세요.</p></div>
       <div class="step reveal"><h3>닉네임 정하기</h3><p>처음 켜면 닉네임만 정하면 끝. 로그인이나 가입 절차는 없어요.</p></div>
     </div>
@@ -211,11 +211,11 @@
 <section class="final">
   <div class="wrap">
     <h2 class="reveal">지금 바로 들어 볼까요?</h2>
-    <a class="btn main reveal" href="https://github.com/KR-KAIN/myplayer/releases/latest/download/MyPlayer.apk">APK 받기</a>
+    <a class="btn main reveal" href="https://github.com/KR-KAIN/myplayer/releases/latest/download/MyMy.apk">APK 받기</a>
   </div>
 </section>
 
-<footer>내 플레이어 · 아는 사람끼리만 나눠 쓰는 개인 앱이에요. 링크는 친구에게만 보내 주세요.</footer>
+<footer>마이마이 · 아는 사람끼리만 나눠 쓰는 개인 앱이에요. 링크는 친구에게만 보내 주세요.</footer>
 
 <script>
   // 최신 버전 번호를 GitHub에서 읽어서 표시 (실패하면 그냥 둠)
@@ -225,7 +225,7 @@
       if (!j || !j.tag_name) return;
       const v = j.tag_name.replace(/^v/, "");
       document.getElementById("ver").textContent = "최신 " + v;
-      const a = (j.assets || []).find(x => x.name === "MyPlayer.apk");
+      const a = (j.assets || []).find(x => x.name === "MyMy.apk");
       const mb = a ? " · 약 " + Math.round(a.size / 1048576) + "MB" : "";
       const d = new Date(j.published_at);
       document.getElementById("meta").textContent =
