@@ -4,200 +4,236 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1C1814">
+<meta name="theme-color" content="#F4EBD6">
 <title>마이마이</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23111'/%3E%3Cpath fill='%23F5B700' d='M12,3v10.55c-0.59,-0.34 -1.27,-0.55 -2,-0.55 -2.21,0 -4,1.79 -4,4s1.79,4 4,4 4,-1.79 4,-4V7h4V3h-6z'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="icon.png">
 <style>
   :root {
-    --bg: #1C1814; --card: #29231D; --line: #3A3129; --text: #F3E6CC; --sub: #B3A184;
-    --amber: #E0B13A; --green: #3E8E87; --pink: #E8833A; --blue: #3E8E87;
+    --paper: #F4EBD6; --paper2: #EADBBE; --ink: #2A1A14; --sub: #6E5A48;
+    --pink: #E83E8C; --pink2: #B82E6E; --plum: #3C0124;
+    --orange: #E8833A; --mustard: #E0B13A; --teal: #3E8E87; --brick: #C8553D;
+    --cream: #FFF8EA;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    margin: 0; background: var(--bg); color: var(--text);
+    margin: 0; color: var(--ink); background: var(--paper);
     font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
     -webkit-font-smoothing: antialiased; line-height: 1.6;
+    /* 종이 질감: 아주 옅은 점무늬 */
+    background-image: radial-gradient(rgba(42,26,20,.07) 1px, transparent 1.2px);
+    background-size: 6px 6px;
   }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+
+  /* 레트로 줄무늬 띠 */
+  .stripes { height: 18px; background: linear-gradient(var(--orange) 0 25%, var(--mustard) 25% 50%, var(--teal) 50% 75%, var(--brick) 75%); }
+  .stripes.thin { height: 10px; }
 
   /* ---------- 맨 위 ---------- */
-  header { position: relative; overflow: hidden; }
-  .glow { position: absolute; inset: -30% -10% auto; height: 720px; pointer-events: none;
-    background: radial-gradient(40% 50% at 25% 40%, rgba(255,92,154,.28), transparent 70%),
-                radial-gradient(40% 50% at 75% 30%, rgba(92,124,250,.25), transparent 70%),
-                radial-gradient(30% 40% at 55% 70%, rgba(245,183,0,.16), transparent 70%);
-    filter: blur(20px); }
-  nav { position: relative; display: flex; align-items: center; gap: 10px; padding: 22px 0; }
-  .logo { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg,#FF5C9A,#F5B700); display: grid; place-items: center;
-    box-shadow: 0 0 0 1px var(--line); }
-  .logo svg { width: 24px; height: 18px; }
-  nav b { font-size: 17px; letter-spacing: -.3px; }
-  nav .ver { margin-left: auto; font-size: 13px; color: var(--sub); border: 1px solid var(--line); padding: 4px 10px; border-radius: 99px; }
+  nav { display: flex; align-items: center; gap: 12px; padding: 18px 0; }
+  nav img { width: 52px; height: auto; image-rendering: pixelated; filter: drop-shadow(2px 3px 0 rgba(42,26,20,.25)); }
+  nav b { font-size: 20px; font-weight: 900; font-style: italic; letter-spacing: -.5px;
+    background: var(--ink); color: var(--paper); padding: 2px 12px; border-radius: 4px; transform: rotate(-2deg); }
+  nav .ver { margin-left: auto; font-size: 13px; font-weight: 800; color: var(--ink); border: 2px solid var(--ink);
+    padding: 3px 12px; border-radius: 99px; background: var(--cream); box-shadow: 2px 2px 0 var(--ink); }
 
-  .hero { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 40px 0 80px; }
-  .tag { display: inline-block; font-size: 13px; font-weight: 700; color: var(--amber);
-    background: rgba(245,183,0,.1); border: 1px solid rgba(245,183,0,.25); padding: 5px 12px; border-radius: 99px; }
-  h1 { font-size: clamp(36px, 6vw, 58px); line-height: 1.15; letter-spacing: -1.5px; margin: 18px 0 16px; font-weight: 900; }
-  h1 span { background: linear-gradient(90deg, var(--pink), var(--amber)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 36px; align-items: center; padding: 30px 0 70px; }
+  .tag { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: .5px;
+    color: var(--cream); background: var(--teal); padding: 5px 14px; border-radius: 4px; box-shadow: 3px 3px 0 var(--ink); }
+  .tag i { width: 8px; height: 8px; border-radius: 50%; background: #ff5d5d; box-shadow: 0 0 6px #ff5d5d; animation: rec 1.4s steps(2) infinite; }
+  @keyframes rec { 50% { opacity: .2; } }
+  h1 { font-size: clamp(38px, 6.4vw, 66px); line-height: 1.1; letter-spacing: -2px; margin: 20px 0 16px; font-weight: 900; }
+  h1 .hl { color: var(--pink); font-style: italic; text-shadow: 3px 3px 0 var(--ink); -webkit-text-stroke: 1px var(--ink); }
   .lead { font-size: 18px; color: var(--sub); margin: 0 0 30px; max-width: 30em; }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 17px;
-    padding: 16px 26px; border-radius: 16px; transition: transform .15s, box-shadow .15s; }
-  .btn:active { transform: scale(.97); }
-  .btn.main { color: #111; background: linear-gradient(135deg, var(--amber), #ffd34d);
-    box-shadow: 0 10px 30px -8px rgba(245,183,0,.6); }
-  .btn.main:hover { box-shadow: 0 14px 40px -8px rgba(245,183,0,.75); transform: translateY(-1px); }
-  .btn.ghost { color: var(--text); border: 1px solid var(--line); background: rgba(255,255,255,.03); }
-  .btn svg { width: 20px; height: 20px; }
-  .meta { font-size: 13px; color: var(--sub); margin-top: 14px; }
 
-  /* ---------- 폰 그림 (HTML로 그린 화면) ---------- */
-  .phone { justify-self: center; width: 270px; aspect-ratio: 9/19; border-radius: 42px; padding: 10px;
-    background: linear-gradient(160deg, #2a2a30, #121215); box-shadow: 0 40px 80px -20px rgba(0,0,0,.8), 0 0 0 1px #333 inset;
-    transform: rotate(-4deg); animation: float 6s ease-in-out infinite; }
-  @keyframes float { 50% { transform: rotate(-4deg) translateY(-10px); } }
-  .screen { position: relative; height: 100%; border-radius: 34px; overflow: hidden; padding: 34px 20px 20px;
-    background: radial-gradient(120% 70% at 50% 10%, #4a2140, #16121c 60%, #0e0e12); display: flex; flex-direction: column; align-items: center; }
-  .screen .t { font-size: 15px; font-weight: 800; margin-top: 4px; }
-  .screen .a { font-size: 12px; color: var(--pink); }
-  .disc { position: relative; width: 170px; height: 170px; margin: 26px 0 18px; border-radius: 50%;
-    background: conic-gradient(var(--pink) 0 38%, rgba(255,255,255,.12) 38% 100%); padding: 5px; }
-  .disc i { display: block; width: 100%; height: 100%; border-radius: 50%; animation: spin 14s linear infinite;
-    background: radial-gradient(circle at 50% 50%, #0e0e12 0 12%, transparent 13%),
-                conic-gradient(from 20deg, #ff7aa8, #8b5cf6, #5c7cfa, #22d3ee, #f5b700, #ff7aa8); }
+  /* 데크 버튼 느낌 버튼 */
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .key { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 900; font-size: 18px;
+    color: var(--ink); padding: 15px 26px; border-radius: 14px; border: 2px solid var(--ink);
+    background: linear-gradient(#F5B942, #E39B22); box-shadow: 0 6px 0 #B9771A, 0 6px 0 2px var(--ink), 0 14px 20px -6px rgba(0,0,0,.35);
+    transform: translateY(-2px); transition: transform .08s, box-shadow .08s; }
+  .key:active { transform: translateY(4px); box-shadow: 0 0 0 #B9771A, 0 0 0 2px var(--ink), 0 4px 8px -4px rgba(0,0,0,.35); }
+  .key.cream { background: linear-gradient(#FBF8F1, #E2DDD2); box-shadow: 0 6px 0 #BDB6A8, 0 6px 0 2px var(--ink), 0 14px 20px -6px rgba(0,0,0,.3); font-size: 16px; }
+  .key svg { width: 20px; height: 20px; }
+  .meta { font-size: 13px; color: var(--sub); margin-top: 18px; font-weight: 600; }
+
+  /* ---------- 워크맨 (HTML로 그린 기기) ---------- */
+  .walkman { justify-self: center; width: min(360px, 88vw); border-radius: 30px; padding: 22px 20px 20px; position: relative;
+    background: linear-gradient(#EE5A9B, var(--pink) 45%, #C8336F); border: 3px solid var(--ink);
+    box-shadow: 10px 12px 0 var(--ink); transform: rotate(2deg); animation: bob 5s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: rotate(2deg) translateY(-8px); } }
+  .walkman .brand { position: absolute; left: 20px; bottom: 96px; font-size: 54px; font-weight: 900; font-style: italic; letter-spacing: -2px;
+    color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,.45); transform: rotate(-6deg); pointer-events: none; }
+  .song { color: #fff; text-align: center; margin-bottom: 14px; }
+  .song b { display: block; font-size: 17px; }
+  .song span { font-size: 13px; color: #FFE7B0; }
+  /* 카세트: 앨범커버가 몸통 */
+  .tape { position: relative; aspect-ratio: 1/.64; border-radius: 14px; overflow: hidden; border: 2px solid var(--ink);
+    background: linear-gradient(135deg, #6d3b8f, #c2255c 55%, #f08c3a); box-shadow: inset 0 0 0 2px rgba(255,255,255,.2); }
+  .tape::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(255,255,255,.18), transparent 30%, rgba(0,0,0,.4)); }
+  .tape .bar { position: absolute; left: 6%; right: 6%; top: 4%; height: 3.5%; background: var(--mustard); }
+  .tape .lbl { position: absolute; top: 11%; left: 8%; right: 8%; display: flex; justify-content: space-between; color: #fff; font-weight: 900; font-size: 13px; text-shadow: 0 1px 3px #000; }
+  .tape .lbl em { font-size: 10px; letter-spacing: 1.5px; }
+  .tape .win { position: absolute; left: 17%; right: 17%; top: 33%; height: 34%; border-radius: 99px; background: rgba(16,16,20,.92);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 9%; }
+  .reel { position: relative; width: 25%; aspect-ratio: 1; border-radius: 50%; background: #3A2A22; display: grid; place-items: center; }
+  .reel.l { width: 30%; } .reel.r { width: 22%; }
+  .reel i { width: 46%; aspect-ratio: 1; border-radius: 50%; animation: spin 2.4s linear infinite;
+    background: radial-gradient(#151518 0 22%, transparent 23%), conic-gradient(#EDEDED 0 10%, #151518 0 17%, #EDEDED 0 27%, #151518 0 34%, #EDEDED 0 44%, #151518 0 51%, #EDEDED 0 61%, #151518 0 68%, #EDEDED 0 78%, #151518 0 85%, #EDEDED 0 95%, #151518 0); }
   @keyframes spin { to { transform: rotate(360deg); } }
-  .lyric { font-size: 12px; color: var(--sub); text-align: center; line-height: 1.9; }
-  .lyric b { color: var(--text); font-size: 13px; }
-  .ctrl { display: flex; gap: 26px; align-items: center; margin-top: auto; }
-  .ctrl span { width: 0; height: 0; border-style: solid; }
-  .ctrl .play { width: 46px; height: 46px; border-radius: 50%; background: var(--text); display: grid; place-items: center; }
-  .ctrl .play::after { content: ""; border-left: 13px solid #111; border-top: 8px solid transparent; border-bottom: 8px solid transparent; margin-left: 4px; }
-  .ctrl .prev, .ctrl .next { width: 18px; height: 14px; position: relative; }
-  .ctrl .prev::before, .ctrl .next::before { content: ""; position: absolute; top: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
-  .ctrl .prev::before { right: 0; border-right: 12px solid var(--text); }
-  .ctrl .next::before { left: 0; border-left: 12px solid var(--text); }
-  .ctrl .prev::after, .ctrl .next::after { content: ""; position: absolute; top: 0; width: 3px; height: 14px; background: var(--text); }
-  .ctrl .prev::after { left: 0; } .ctrl .next::after { right: 0; }
+  .tape .head { position: absolute; left: 22%; right: 22%; bottom: 0; height: 20%; background: #1E1E23; clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); }
+  .lyric { text-align: center; margin: 16px 0 18px; font-size: 13px; color: rgba(255,255,255,.75); line-height: 1.8; }
+  .lyric b { color: #FFD66B; font-size: 14px; }
+  .deck { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+  .deck span { height: 42px; border-radius: 10px; border: 2px solid var(--ink); background: linear-gradient(#FBF8F1, #E2DDD2);
+    box-shadow: 0 5px 0 #BDB6A8, 0 5px 0 2px var(--ink); display: grid; place-items: center; font-size: 13px; font-weight: 900; color: #3A3530; letter-spacing: -2px; }
+  .deck span.on { background: linear-gradient(#F5B942, #E39B22); box-shadow: 0 2px 0 #B9771A, 0 2px 0 2px var(--ink); transform: translateY(3px); }
 
-  /* ---------- 기능 ---------- */
-  section { padding: 70px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -1px; margin: 0 0 8px; }
-  .sub { color: var(--sub); margin: 0 0 34px; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; transition: transform .2s, border-color .2s; }
-  .card:hover { transform: translateY(-3px); border-color: #3a3a42; }
-  .ic { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; margin-bottom: 14px; }
-  .ic svg { width: 22px; height: 22px; fill: #fff; }
-  .card h3 { margin: 0 0 6px; font-size: 17px; }
-  .card p { margin: 0; color: var(--sub); font-size: 14px; }
+  /* ---------- 섹션 공통 ---------- */
+  section { padding: 70px 0; }
+  .side { display: inline-block; font-size: 12px; font-weight: 900; letter-spacing: 2px; color: var(--cream); background: var(--ink);
+    padding: 3px 10px; border-radius: 3px; margin-bottom: 12px; }
+  h2 { font-size: clamp(28px, 4.2vw, 40px); letter-spacing: -1.2px; margin: 0 0 6px; font-weight: 900; }
+  .sub { color: var(--sub); margin: 0 0 34px; font-weight: 500; }
 
-  /* ---------- 설치 ---------- */
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: s; }
-  .step { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px 22px 22px; }
-  .step::before { counter-increment: s; content: counter(s); position: absolute; top: -14px; left: 20px; width: 30px; height: 30px;
-    border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 14px; color: #111; background: var(--amber); }
-  .step h3 { margin: 4px 0 6px; font-size: 16px; }
+  /* 기능 카드 = 카세트 라벨(J카드) */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { position: relative; background: var(--cream); border: 2px solid var(--ink); border-radius: 12px; padding: 0 0 18px;
+    box-shadow: 5px 5px 0 var(--ink); transition: transform .15s, box-shadow .15s; overflow: hidden; }
+  .card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+  .card .top { height: 12px; }
+  .card .row { display: flex; align-items: center; gap: 10px; padding: 14px 18px 4px; }
+  .card .no { font-size: 12px; font-weight: 900; color: var(--sub); font-family: ui-monospace, Consolas, monospace; }
+  .card h3 { margin: 0; font-size: 17px; }
+  .card p { margin: 0; padding: 0 18px; color: var(--sub); font-size: 14px; }
+  .card .lines { margin: 12px 18px 0; height: 14px; background: repeating-linear-gradient(transparent 0 5px, rgba(42,26,20,.12) 5px 6px); }
+
+  /* 설치 단계 = 데크 버튼 3개 */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .step { background: var(--cream); border: 2px solid var(--ink); border-radius: 18px; padding: 22px; box-shadow: 0 8px 0 #BDB6A8, 0 8px 0 2px var(--ink); }
+  .step .n { width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--ink); display: grid; place-items: center; font-weight: 900; font-size: 18px;
+    background: linear-gradient(#F5B942, #E39B22); margin-bottom: 12px; }
+  .step h3 { margin: 0 0 6px; font-size: 17px; }
   .step p { margin: 0; color: var(--sub); font-size: 14px; }
 
-  /* ---------- 자주 묻는 것 ---------- */
-  details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-bottom: 10px; }
-  summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+  /* 자주 묻는 것 */
+  .faq { background: var(--plum); color: var(--paper); }
+  .faq h2 { color: var(--cream); }
+  .faq .sub { color: #D9B7C8; }
+  .faq .side { background: var(--pink); }
+  details { background: rgba(255,255,255,.06); border: 2px solid rgba(255,248,234,.25); border-radius: 12px; padding: 16px 20px; margin-bottom: 10px; }
+  details[open] { border-color: var(--mustard); }
+  summary { cursor: pointer; font-weight: 800; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--amber); font-size: 20px; line-height: 1; transition: transform .2s; }
-  details[open] summary::after { transform: rotate(45deg); }
-  details p { color: var(--sub); margin: 10px 0 0; font-size: 15px; }
+  summary::after { content: "▶"; color: var(--mustard); font-size: 13px; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(90deg); }
+  details p { color: #E9D7C3; margin: 10px 0 0; font-size: 15px; }
 
-  .final { text-align: center; padding: 80px 0; }
-  .final h2 { margin-bottom: 22px; }
-  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: #6b6b73; font-size: 13px; text-align: center; }
+  .final { text-align: center; padding: 80px 0 70px; }
+  .final img { width: 150px; image-rendering: pixelated; margin-bottom: 8px; filter: drop-shadow(4px 5px 0 rgba(42,26,20,.3)); animation: bob2 3s ease-in-out infinite; }
+  @keyframes bob2 { 50% { transform: translateY(-6px) rotate(-3deg); } }
+  .final h2 { margin-bottom: 26px; }
+  footer { background: var(--ink); color: #BFA98F; padding: 22px 0 34px; font-size: 13px; text-align: center; }
 
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
   .reveal.on { opacity: 1; transform: none; }
 
-  @media (max-width: 820px) {
-    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 20px; }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 10px; gap: 46px; }
     .lead { margin-left: auto; margin-right: auto; }
     .cta { justify-content: center; }
-    .phone { width: 230px; margin-top: 10px; }
     .grid { grid-template-columns: 1fr 1fr; }
-    .steps { grid-template-columns: 1fr; gap: 26px; }
+    .steps { grid-template-columns: 1fr; }
   }
-  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } .btn { width: 100%; justify-content: center; } }
+  @media (max-width: 540px) {
+    .grid { grid-template-columns: 1fr; }
+    .key { width: 100%; justify-content: center; }
+    .walkman .brand { font-size: 44px; }
+  }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
+<div class="stripes"></div>
 <header>
-  <div class="glow"></div>
   <div class="wrap">
     <nav>
-      <div class="logo"><svg viewBox="16 28 76 52"><path fill="#FFF4E0" d="M25,32h58a5,5 0 0 1 5,5v34a5,5 0 0 1 -5,5h-58a5,5 0 0 1 -5,-5v-34a5,5 0 0 1 5,-5z"/><path fill="#FF5C9A" d="M25,40h58v3h-58z"/><path fill="#1A1A1F" d="M41.5,46.5h25a5.5,5.5 0 0 1 0,11h-25a5.5,5.5 0 0 1 0,-11z"/><path fill="#FFF4E0" d="M40,52a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z M60,52a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z"/><path fill="#1A1A1F" d="M36,76l3,-8h30l3,8z"/></svg></div>
+      <img src="icon.png" alt="">
       <b>마이마이</b>
       <span class="ver" id="ver">안드로이드</span>
     </nav>
     <div class="hero">
       <div>
-        <span class="tag">우리끼리 쓰는 음악 앱</span>
-        <h1>듣고 싶은 노래,<br><span>그냥 바로 재생.</span></h1>
-        <p class="lead">차트, 가수, 상황별 음악부터 비슷한 곡 이어 듣기까지.<br>친구들이 많이 들은 곡은 우리끼리 TOP100으로 모아 봐요.</p>
+        <span class="tag"><i></i>우리끼리 쓰는 음악 앱</span>
+        <h1>듣고 싶은 노래,<br><span class="hl">테이프처럼</span><br>바로 재생.</h1>
+        <p class="lead">앨범커버가 카세트테이프가 되고, 테이프가 감기면서 노래가 흘러요.<br>차트 · 가수 · 비슷한 곡 이어 듣기, 친구들이 많이 들은 우리끼리 TOP100까지.</p>
         <div class="cta">
-          <a class="btn main" id="dl" href="https://github.com/KR-KAIN/myplayer/releases/latest/download/MyMy.apk">
-            <svg viewBox="0 0 24 24"><path fill="#111" d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+          <a class="key" id="dl" href="https://github.com/KR-KAIN/myplayer/releases/latest/download/MyMy.apk">
+            <svg viewBox="0 0 24 24"><path fill="#2A1A14" d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
             APK 받기
           </a>
-          <a class="btn ghost" href="#how">설치 방법</a>
+          <a class="key cream" href="#how">설치 방법</a>
         </div>
         <div class="meta" id="meta">안드로이드 8.0 이상 · 무료 · 약 17MB</div>
       </div>
-      <div class="phone" aria-hidden="true">
-        <div class="screen">
-          <div class="t">오늘의 플레이리스트</div>
-          <div class="a">지금 재생 중</div>
-          <div class="disc"><i></i></div>
-          <div class="lyric">흘러가는 노래 사이로<br><b>가사가 따라 흘러요</b><br>천천히, 한 줄씩</div>
-          <div class="ctrl"><span class="prev"></span><span class="play"></span><span class="next"></span></div>
+
+      <div class="walkman" aria-hidden="true">
+        <div class="brand">MYMY</div>
+        <div class="song"><b>오늘의 플레이리스트</b><span>지금 재생 중</span></div>
+        <div class="tape">
+          <div class="bar"></div>
+          <div class="lbl"><span>A</span><span>1:48 · 4:30</span><em>STEREO</em></div>
+          <div class="win"><div class="reel l"><i></i></div><div class="reel r"><i></i></div></div>
+          <div class="head"></div>
         </div>
+        <div class="lyric"><b>테이프가 감기는 동안</b><br>가사가 한 줄씩 흘러요</div>
+        <div class="deck"><span>◀◀</span><span class="on">▶</span><span>❚❚</span><span>▶▶</span></div>
       </div>
     </div>
   </div>
 </header>
+<div class="stripes thin"></div>
 
 <section>
   <div class="wrap">
+    <span class="side reveal">SIDE A</span>
     <h2 class="reveal">이런 걸 할 수 있어요</h2>
     <p class="sub reveal">광고 없이, 듣는 데만 집중했어요.</p>
     <div class="grid">
-      <div class="card reveal"><div class="ic" style="background:linear-gradient(135deg,#FF5C9A,#c2255c)"><svg viewBox="0 0 24 24"><path d="M3 13h2v8H3zm4-6h2v14H7zm4 3h2v11h-2zm4-7h2v18h-2zm4 9h2v9h-2z"/></svg></div>
-        <h3>차트와 장르별 인기곡</h3><p>가요 · POP · OST · 트롯 · EDM · J-POP 차트를 매일 바로 들어요.</p></div>
-      <div class="card reveal"><div class="ic" style="background:linear-gradient(135deg,#5C7CFA,#3b5bdb)"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h2v-8H5v-1a7 7 0 0 1 14 0v1h-2v8h2a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg></div>
-        <h3>비슷한 곡 이어 듣기</h3><p>버튼 하나로 분위기가 비슷한 곡 20곡을 여러 가수로 골고루 채워요.</p></div>
-      <div class="card reveal"><div class="ic" style="background:linear-gradient(135deg,#F5B700,#e8590c)"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9L22 9.3l-5.5 4.7L18.2 21 12 17.3 5.8 21l1.7-7L2 9.3l7.1-.4z"/></svg></div>
-        <h3>우리끼리 TOP100</h3><p>앱 쓰는 사람들이 많이 들은 곡을 주간 · 월간 순위로 보여줘요.</p></div>
-      <div class="card reveal"><div class="ic" style="background:linear-gradient(135deg,#55D15A,#2b8a3e)"><svg viewBox="0 0 24 24"><path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18A3 3 0 1 0 19 17V8h3V6h-5z"/></svg></div>
-        <h3>플레이리스트 공유</h3><p>카톡으로 코드를 보내거나 공개로 올리면 누구나 검색해서 가져가요.</p></div>
-      <div class="card reveal"><div class="ic" style="background:linear-gradient(135deg,#8b5cf6,#6741d9)"><svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h10v2H4zm0 5h16v2H4z"/></svg></div>
-        <h3>가사 · 가수 페이지</h3><p>흐르는 가사를 보면서 듣고, 가수 이름을 누르면 인기곡이 모여 있어요.</p></div>
-      <div class="card reveal"><div class="ic" style="background:linear-gradient(135deg,#22d3ee,#0b7285)"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.42-4.03-8-9-8zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg></div>
-        <h3>내 맘대로 꾸미기</h3><p>테마 색, 배경 사진, 날씨 따라 내리는 비와 눈, 홈 화면 위젯까지.</p></div>
+      <div class="card reveal"><div class="top" style="background:var(--pink)"></div><div class="row"><span class="no">01</span><h3>카세트 지금재생</h3></div>
+        <p>앨범커버가 테이프가 되고, 테이프 감기는 모양이 재생바예요. 몸체 색은 곡마다 커버 색으로 바뀌어요.</p><div class="lines"></div></div>
+      <div class="card reveal"><div class="top" style="background:var(--orange)"></div><div class="row"><span class="no">02</span><h3>차트와 장르별 인기곡</h3></div>
+        <p>가요 · POP · OST · 트롯 · EDM · J-POP 차트를 매일 바로 들어요.</p><div class="lines"></div></div>
+      <div class="card reveal"><div class="top" style="background:var(--teal)"></div><div class="row"><span class="no">03</span><h3>비슷한 곡 이어 듣기</h3></div>
+        <p>버튼 하나로 분위기가 비슷한 곡을 여러 가수로 골고루 채워요.</p><div class="lines"></div></div>
+      <div class="card reveal"><div class="top" style="background:var(--mustard)"></div><div class="row"><span class="no">04</span><h3>우리끼리 TOP100</h3></div>
+        <p>앱 쓰는 사람들이 많이 들은 곡을 주간 · 월간 순위로 보여줘요.</p><div class="lines"></div></div>
+      <div class="card reveal"><div class="top" style="background:var(--brick)"></div><div class="row"><span class="no">05</span><h3>플레이리스트 공유</h3></div>
+        <p>카톡으로 코드를 보내거나 공개로 올리면 누구나 검색해서 가져가요.</p><div class="lines"></div></div>
+      <div class="card reveal"><div class="top" style="background:var(--plum)"></div><div class="row"><span class="no">06</span><h3>폴드 · 태블릿 맞춤</h3></div>
+        <p>접은 화면, 펼친 화면, 태블릿 가로 · 세로에 맞춰 배치가 바뀌어요. 홈 화면 위젯도 있어요.</p><div class="lines"></div></div>
     </div>
   </div>
 </section>
 
-<section id="how">
+<section id="how" style="background:var(--paper2)">
   <div class="wrap">
+    <span class="side reveal">SIDE B</span>
     <h2 class="reveal">설치는 1분이면 끝</h2>
     <p class="sub reveal">플레이스토어 앱이 아니라서 파일로 설치해요.</p>
     <div class="steps">
-      <div class="step reveal"><h3>APK 받기</h3><p>위의 노란 버튼을 눌러 MyMy.apk를 받아요.</p></div>
-      <div class="step reveal"><h3>파일 열어서 설치</h3><p>받은 파일을 누르고 설치해요. '출처를 알 수 없는 앱'을 물어보면 허용해 주세요.</p></div>
-      <div class="step reveal"><h3>닉네임 정하기</h3><p>처음 켜면 닉네임만 정하면 끝. 로그인이나 가입 절차는 없어요.</p></div>
+      <div class="step reveal"><div class="n">1</div><h3>APK 받기</h3><p>위의 노란 버튼을 눌러 MyMy.apk를 받아요.</p></div>
+      <div class="step reveal"><div class="n">2</div><h3>파일 열어서 설치</h3><p>받은 파일을 누르고 설치해요. '출처를 알 수 없는 앱'을 물어보면 허용해 주세요.</p></div>
+      <div class="step reveal"><div class="n">3</div><h3>닉네임 정하기</h3><p>처음 켜면 닉네임만 정하면 끝. 로그인이나 가입 절차는 없어요.</p></div>
     </div>
   </div>
 </section>
 
-<section>
+<div class="stripes thin"></div>
+<section class="faq">
   <div class="wrap">
+    <span class="side reveal">BONUS TRACK</span>
     <h2 class="reveal">자주 묻는 것</h2>
     <p class="sub reveal">궁금한 게 있으면 눌러 보세요.</p>
     <details class="reveal"><summary>돈이 드나요?</summary><p>아니요. 광고도, 결제도 없어요. 친구들끼리 쓰려고 만든 비상업 앱이에요.</p></details>
@@ -207,11 +243,13 @@
     <details class="reveal"><summary>아이폰도 되나요?</summary><p>지금은 안드로이드만 돼요.</p></details>
   </div>
 </section>
+<div class="stripes thin"></div>
 
 <section class="final">
   <div class="wrap">
-    <h2 class="reveal">지금 바로 들어 볼까요?</h2>
-    <a class="btn main reveal" href="https://github.com/KR-KAIN/myplayer/releases/latest/download/MyMy.apk">APK 받기</a>
+    <img class="reveal" src="icon.png" alt="마이마이 카세트">
+    <h2 class="reveal">지금 바로 틀어 볼까요?</h2>
+    <a class="key reveal" href="https://github.com/KR-KAIN/myplayer/releases/latest/download/MyMy.apk">▶ APK 받기</a>
   </div>
 </section>
 
