@@ -129,6 +129,26 @@
   .step h3 { margin: 0 0 6px; font-size: 17px; }
   .step p { margin: 0; color: var(--sub); font-size: 14px; }
 
+  /* 업데이트 내역 = 카세트 속지(J카드) 곡 목록 */
+  .log { background: var(--card); border: 2px solid var(--edge); border-radius: 14px; box-shadow: 6px 6px 0 var(--edge); overflow: hidden; }
+  .log .head { display: flex; align-items: center; gap: 10px; padding: 12px 20px; background: var(--ink); color: var(--paper);
+    font-weight: 900; font-size: 13px; letter-spacing: 2px; }
+  .log .head em { margin-left: auto; font-style: normal; font-family: ui-monospace, Consolas, monospace; letter-spacing: 0; opacity: .7; }
+  .rel { display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding: 16px 20px; border-top: 2px dashed rgba(110,90,72,.35); }
+  .rel:first-child { border-top: 0; }
+  .rel .v { font-family: ui-monospace, Consolas, monospace; font-weight: 900; font-size: 15px; }
+  .rel .v span { display: inline-block; padding: 1px 8px; border: 2px solid var(--edge); border-radius: 6px;
+    background: linear-gradient(#FBF8F1, #E2DDD2); color: #2A1A14; box-shadow: 2px 2px 0 var(--edge); }
+  .rel.new .v span { background: linear-gradient(#F5B942, #E39B22); }
+  .rel .d { display: block; font-size: 12px; color: var(--sub); margin-top: 8px; font-weight: 700; font-family: inherit; }
+  .rel ul { margin: 0; padding: 0; list-style: none; min-width: 0; overflow-wrap: anywhere; }
+  .rel li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.75; }
+  .rel li::before { content: "♪"; position: absolute; left: 0; color: var(--pink); font-weight: 900; }
+  .log .more { display: block; width: 100%; border: 0; border-top: 2px solid var(--edge); padding: 13px; font: inherit; font-weight: 900;
+    cursor: pointer; background: linear-gradient(#FBF8F1, #E2DDD2); color: #2A1A14; }
+  .log .more:active { background: linear-gradient(#F5B942, #E39B22); }
+  .log .empty { padding: 26px 20px; color: var(--sub); text-align: center; }
+
   /* 자주 묻는 것 */
   .faq { background: var(--plum); color: var(--paper); }
   .faq h2 { color: var(--cream); }
@@ -158,6 +178,7 @@
     .grid { grid-template-columns: 1fr 1fr; }
     .steps { grid-template-columns: 1fr; }
   }
+  @media (max-width: 540px) { .rel { grid-template-columns: 1fr; gap: 6px; } .rel .d { display: inline; margin: 0 0 0 8px; } }
   @media (max-width: 540px) {
     .grid { grid-template-columns: 1fr; }
     .key { width: 100%; justify-content: center; }
@@ -244,6 +265,18 @@
   </div>
 </section>
 
+<section id="updates">
+  <div class="wrap">
+    <span class="side reveal">SIDE C</span>
+    <h2 class="reveal">업데이트 내역</h2>
+    <p class="sub reveal">새 버전마다 무엇이 바뀌었는지 적어 둬요.</p>
+    <div class="log reveal">
+      <div class="head">▶ TRACK LIST<em id="logCount"></em></div>
+      <div id="logList"><div class="empty">불러오는 중…</div></div>
+    </div>
+  </div>
+</section>
+
 <div class="stripes thin"></div>
 <section class="faq">
   <div class="wrap">
@@ -282,9 +315,33 @@
     apply(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
     document.querySelectorAll(".mode button").forEach(b => b.addEventListener("click", () => { try { localStorage.setItem("mymy-theme", b.dataset.m); } catch (e) {} apply(b.dataset.m); }));
   })();
-  // 최신 버전 번호를 GitHub에서 읽어서 표시 (실패하면 그냥 둠)
-  fetch("https://api.github.com/repos/KR-KAIN/myplayer/releases/latest")
+  // 업데이트 내역: GitHub 배포 기록을 읽어서 최근 것부터 (처음엔 6개, '더 보기'로 전부)
+  const esc = t => t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function showLog(list) {
+    const box = document.getElementById("logList");
+    const rels = (list || []).filter(r => !r.draft && !r.prerelease);
+    if (!rels.length) { box.innerHTML = '<div class="empty">지금은 내역을 불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.</div>'; return; }
+    document.getElementById("logCount").textContent = rels.length + " TRACKS";
+    const row = (r, i) => {
+      const d = new Date(r.published_at);
+      const items = (r.body || "").split(/\r?\n/).map(l => l.replace(/^\s*[-*•]\s*/, "").trim()).filter(Boolean);
+      return '<div class="rel' + (i === 0 ? " new" : "") + '"><div class="v"><span>' + esc(r.tag_name.replace(/^v/, "")) + '</span>' +
+        '<small class="d">' + d.getFullYear() + "." + (d.getMonth() + 1) + "." + d.getDate() + (i === 0 ? " · 최신" : "") + '</small></div>' +
+        '<ul>' + (items.length ? items : ["작은 고침"]).map(t => "<li>" + esc(t) + "</li>").join("") + "</ul></div>";
+    };
+    let n = 6;
+    function draw() {
+      box.innerHTML = rels.slice(0, n).map(row).join("") +
+        (rels.length > n ? '<button type="button" class="more">▼ 이전 내역 더 보기 (' + (rels.length - n) + '개)</button>' : "");
+      const b = box.querySelector(".more"); if (b) b.onclick = () => { n = rels.length; draw(); };
+    }
+    draw();
+  }
+  fetch("https://api.github.com/repos/KR-KAIN/myplayer/releases?per_page=100")
     .then(r => r.ok ? r.json() : null)
+    .catch(() => null)
+    .then(list => { showLog(list); return list && list.find(r => !r.draft && !r.prerelease); })
+    // 최신 버전 번호를 GitHub에서 읽어서 표시 (실패하면 그냥 둠)
     .then(j => {
       if (!j || !j.tag_name) return;
       const v = j.tag_name.replace(/^v/, "");
