@@ -1,0 +1,5 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": { "namespace": "android_app", "package_name": "com.mymusic.player",
+    "sha256_cert_fingerprints": ["56:B4:18:46:FC:05:EF:FD:68:A7:4D:6E:D7:E7:46:58:E1:39:CD:11:B3:17:B7:CC:8B:75:BF:05:DB:6F:13:01"] }
+}]
